@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Okno — wspólne godziny w strefach czasowych</title>
+  <meta name="description" content="Znajdź godziny, które pasują wszystkim. Każda osoba w swojej strefie, z czasem letnim. Działa offline.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101616">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6b66'/%3E%3Cpath d='M8 12h16v10H8z' fill='none' stroke='%23f4fffe' stroke-width='2'/%3E%3Cpath d='M8 16h16' stroke='%23f4fffe' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#wynik">Przejdź do wyniku</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Planer spotkań</p>
+      <h1>Okno</h1>
+      <p class="lede">Godziny, które pasują wszystkim. Każda osoba zostaje w swojej strefie, czas letni jest wliczony.</p>
+    </header>
+    <main>
+      <p id="net" class="banner" hidden></p>
+      <section aria-labelledby="zegary-h">
+        <h2 id="zegary-h" class="visually-hidden">Aktualny czas</h2>
+        <div id="clocks" class="clocks"></div>
+      </section>
+      <section aria-labelledby="osoby-h">
+        <div class="section-head">
+          <h2 id="osoby-h">Osoby</h2>
+          <button type="button" id="add">Dodaj osobę</button>
+        </div>
+        <div id="people" class="people"></div>
+        <p class="hint" id="shift-hint">Godziny są lokalne i powtarzają się w kolejne dni robocze. Koniec wcześniejszy niż początek oznacza zmianę nocną.</p>
+      </section>
+      <section id="wynik" tabindex="-1" aria-labelledby="wynik-h">
+        <div class="section-head">
+          <h2 id="wynik-h">Wspólne okno</h2>
+        </div>
+        <div id="weekend-note" class="banner" hidden></div>
+        <div class="controls">
+          <label>Dzień
+            <input type="date" id="day" required>
+          </label>
+          <button type="button" id="today" class="ghost">Dziś</button>
+          <label>Opisuj godziny według
+            <select id="ref"></select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="weekends">
+            Licz soboty i niedziele
+          </label>
+        </div>
+        <div id="outcome"></div>
+        <div class="tl-layout" id="tl-layout"></div>
+        <p class="hint" id="scroll-hint">Oś obejmuje dwa dni. Na wąskim ekranie przewiń ją w bok.</p>
+        <div class="copybox">
+          <label for="proposal">Tekst do wysłania</label>
+          <textarea id="proposal" readonly rows="8"></textarea>
+          <div class="actions">
+            <button type="button" id="copy">Kopiuj tekst</button>
+            <span id="copy-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="zestawy-h">
+        <div class="section-head">
+          <h2 id="zestawy-h">Zapisane zestawy</h2>
+        </div>
+        <form id="save-form" class="save-form">
+          <label>Nazwa
+            <input id="plan-name" name="plan-title" maxlength="60" required autocomplete="off" placeholder="np. Zespół USA">
+          </label>
+          <button type="submit">Zapisz zestaw</button>
+        </form>
+        <ul id="plans" class="plans"></ul>
+      </section>
+      <p id="alert" class="alert" role="alert" hidden></p>
+    </main>
+    <footer>
+      <p>Liczone w przeglądarce według stref IANA. Działa bez internetu. Zapisane zestawy nie opuszczają tego urządzenia.</p>
+    </footer>
+  </div>
+  <noscript>
+    <p class="banner wrap">Okno potrzebuje JavaScriptu. Dane i tak nie byłyby wysyłane na serwer.</p>
+  </noscript>
+  <script src="script.js"></script>
+</body>
+</html>
